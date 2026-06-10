@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Healthcare Support App</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f7fa;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    color:#0077b6;
+}
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    background:#0077b6;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#005f8c;
+}
+
+#chatOutput{
+    margin-top:15px;
+    padding:10px;
+    background:#eef7ff;
+    border-radius:5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Healthcare Support Portal</h1>
+
+<div class="card">
+    <h2>Patient Support Registration</h2>
+
+    <form id="supportForm">
+
+        <input type="text"
+               id="name"
+               placeholder="Enter Name"
+               required>
+
+        <input type="email"
+               id="email"
+               placeholder="Enter Email"
+               required>
+
+        <textarea id="issue"
+                  rows="4"
+                  placeholder="Describe your concern"
+                  required></textarea>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="formResponse"></p>
+</div>
+
+<div class="card">
+    <h2>Healthcare FAQ Chatbot</h2>
+
+    <input type="text"
+           id="userQuestion"
+           placeholder="Ask a healthcare question">
+
+    <button onclick="chatbot()">Ask</button>
+
+    <div id="chatOutput"></div>
+</div>
+
+</div>
+
+<script>
+
+// Registration Form
+
+document.getElementById("supportForm")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let name =
+        document.getElementById("name").value;
+
+    let issue =
+        document.getElementById("issue").value;
+
+    document.getElementById("formResponse").innerHTML =
+        "<b>Registration Successful!</b><br>" +
+        "Summary: " + name +
+        " reported: " + issue;
+});
+
+
+// Chatbot
+
+function chatbot(){
+
+    let question =
+        document.getElementById("userQuestion")
+        .value.toLowerCase();
+
+    let answer = "";
+
+    if(question.includes("appointment")){
+        answer =
+        "You can book an appointment from Monday to Saturday between 9 AM and 6 PM.";
+    }
+
+    else if(question.includes("fever")){
+        answer =
+        "Stay hydrated, rest properly, and consult a doctor if the fever persists.";
+    }
+
+    else if(question.includes("covid")){
+        answer =
+        "Common COVID-19 symptoms include fever, cough, and fatigue. Please seek medical advice if symptoms worsen.";
+    }
+
+    else if(question.includes("headache")){
+        answer =
+        "Headaches can have many causes. Drink water, rest, and consult a healthcare professional if severe.";
+    }
+
+    else if(question.includes("vaccination")){
+        answer =
+        "Vaccinations help protect against serious diseases. Contact your nearest healthcare center for schedules.";
+    }
+
+    else if(question.includes("blood pressure")){
+        answer =
+        "A normal blood pressure reading is generally around 120/80 mmHg.";
+    }
+
+    else if(question.includes("emergency")){
+        answer =
+        "If this is a medical emergency, immediately contact emergency services or visit the nearest hospital.";
+    }
+
+    else if(question.includes("diabetes")){
+        answer =
+        "Diabetes is a condition that affects blood sugar levels. Regular monitoring and medical guidance are important.";
+    }
+
+    else{
+        answer =
+        "Sorry, I couldn't understand your question. Please contact a healthcare professional for accurate advice.";
+    }
+
+    document.getElementById("chatOutput").innerHTML =
+        "<b>Bot:</b> " + answer;
+}
+
+</script>
+
+</body>
+</html>
